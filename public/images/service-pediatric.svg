@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none" role="img" aria-label="Gentle modern pediatric dental care illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbfcfa"/>
+      <stop offset="55%" stop-color="#edf7f5"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <radialGradient id="warmGlow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="60%" stop-color="#c8a26a" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tooth" x1="310" y1="150" x2="490" y2="445" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#f3f9f8"/>
+      <stop offset="100%" stop-color="#d7eae7"/>
+    </linearGradient>
+    <linearGradient id="tealHalo" x1="220" y1="130" x2="580" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#edd3a5"/>
+      <stop offset="100%" stop-color="#c8a26a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#warmGlow)"/>
+
+  <!-- Warm sunlit clinic arches -->
+  <path d="M135 600V290C135 168 234 70 355 70H445C566 70 665 168 665 290V600H135Z" fill="#ffffff" fill-opacity="0.52"/>
+  <path d="M165 600V295C165 190 250 105 355 105H445C550 105 635 190 635 295V600" stroke="#0d9488" stroke-opacity="0.16" stroke-width="2" fill="none"/>
+
+  <!-- Soft protective shield / gentle halo behind tooth -->
+  <circle cx="400" cy="300" r="172" fill="url(#tealHalo)" fill-opacity="0.1"/>
+  <circle cx="400" cy="300" r="142" stroke="url(#gold)" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="8 8"/>
+
+  <!-- Friendly gleaming porcelain tooth silhouette -->
+  <path d="M294 252C284 188 326 146 372 152C386 154 394 166 400 166C406 166 414 154 428 152C474 146 516 188 506 252C498 304 484 366 468 424C462 444 442 452 430 434C418 416 412 372 400 372C388 372 382 416 370 434C358 452 338 444 332 424C316 366 302 304 294 252Z" fill="url(#tooth)" stroke="#0f766e" stroke-opacity="0.22" stroke-width="3"/>
+
+  <!-- Enamel soft highlight -->
+  <path d="M326 198C318 222 320 256 328 286" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.95"/>
+
+  <!-- Gentle reassuring smile expression -->
+  <circle cx="366" cy="264" r="7" fill="#0f766e"/>
+  <circle cx="434" cy="264" r="7" fill="#0f766e"/>
+  <circle cx="368" cy="262" r="2.2" fill="#ffffff"/>
+  <circle cx="436" cy="262" r="2.2" fill="#ffffff"/>
+  <path d="M376 296C388 312 412 312 424 296" stroke="#0f766e" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="348" cy="284" rx="12" ry="7" fill="#c8a26a" opacity="0.28"/>
+  <ellipse cx="452" cy="284" rx="12" ry="7" fill="#c8a26a" opacity="0.28"/>
+
+  <!-- Floating champagne-gold stars & bubbles -->
+  <path d="M562 178L568 196L586 202L568 208L562 226L556 208L538 202L556 196L562 178Z" fill="url(#gold)"/>
+  <path d="M234 212L238 224L250 228L238 232L234 244L230 232L218 228L230 224L234 212Z" fill="#0d9488" opacity="0.72"/>
+  <path d="M584 366L588 376L598 380L588 384L584 394L580 384L570 380L580 376L584 366Z" fill="#0d9488" opacity="0.55"/>
+  <circle cx="222" cy="364" r="14" fill="url(#gold)" fill-opacity="0.28"/>
+  <circle cx="596" cy="296" r="10" fill="#0d9488" fill-opacity="0.22"/>
+</svg>

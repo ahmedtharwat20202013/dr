@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none" role="img" aria-label="Precision 3D dental implant illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1824"/>
+      <stop offset="55%" stop-color="#0f2933"/>
+      <stop offset="100%" stop-color="#0f4c4c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#0f766e" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0b1824" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crown" x1="320" y1="115" x2="480" y2="305" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="58%" stop-color="#eef5f6"/>
+      <stop offset="100%" stop-color="#cbdce0"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="340" y1="295" x2="460" y2="345" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ead2a6"/>
+      <stop offset="50%" stop-color="#c8a26a"/>
+      <stop offset="100%" stop-color="#8e6c3a"/>
+    </linearGradient>
+    <linearGradient id="titanium" x1="355" y1="340" x2="445" y2="495" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="45%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+
+  <!-- Architectural digital 3D grid -->
+  <g stroke="#2dd4bf" stroke-opacity="0.12" stroke-width="1">
+    <line x1="0" y1="120" x2="800" y2="120"/>
+    <line x1="0" y1="240" x2="800" y2="240"/>
+    <line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="0" y1="480" x2="800" y2="480"/>
+    <line x1="160" y1="0" x2="160" y2="600"/>
+    <line x1="320" y1="0" x2="320" y2="600"/>
+    <line x1="480" y1="0" x2="480" y2="600"/>
+    <line x1="640" y1="0" x2="640" y2="600"/>
+  </g>
+
+  <!-- Precision orbital scan rings -->
+  <ellipse cx="400" cy="325" rx="225" ry="72" stroke="#c8a26a" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <ellipse cx="400" cy="325" rx="175" ry="52" stroke="#14b8a6" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="400" cy="300" r="196" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5"/>
+
+  <!-- Subtle corner reticle marks -->
+  <g stroke="#c8a26a" stroke-width="2" stroke-opacity="0.65">
+    <path d="M120 110V86H144"/>
+    <path d="M680 110V86H656"/>
+    <path d="M120 490V514H144"/>
+    <path d="M680 490V514H656"/>
+  </g>
+
+  <!-- Titanium Implant Fixture (threaded screw) -->
+  <path d="M362 342H438L428 468C426 488 414 500 400 500C386 500 374 488 372 468L362 342Z" fill="url(#titanium)"/>
+  <g stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" opacity="0.55">
+    <line x1="364" y1="364" x2="436" y2="374"/>
+    <line x1="366" y1="386" x2="434" y2="396"/>
+    <line x1="368" y1="408" x2="432" y2="418"/>
+    <line x1="370" y1="430" x2="430" y2="440"/>
+    <line x1="372" y1="452" x2="428" y2="462"/>
+  </g>
+  <g stroke="#f8fafc" stroke-width="2" stroke-linecap="round" opacity="0.5">
+    <line x1="372" y1="358" x2="424" y2="365"/>
+    <line x1="374" y1="380" x2="422" y2="387"/>
+    <line x1="376" y1="402" x2="420" y2="409"/>
+    <line x1="378" y1="424" x2="418" y2="431"/>
+  </g>
+
+  <!-- Champagne-Gold Abutment Collar -->
+  <path d="M352 296H448L440 342H360L352 296Z" fill="url(#gold)"/>
+  <line x1="356" y1="312" x2="444" y2="312" stroke="#fff7e6" stroke-opacity="0.65" stroke-width="2"/>
+
+  <!-- Sculpted Porcelain Crown -->
+  <path d="M322 204C316 146 346 112 378 112C390 112 396 122 400 122C404 122 410 112 422 112C454 112 484 146 478 204C473 252 456 284 446 298H354C344 284 327 252 322 204Z" fill="url(#crown)"/>
+  <!-- Enamel specular highlight -->
+  <path d="M348 144C340 168 342 202 350 232" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+  <path d="M400 130C402 162 402 192 400 220" stroke="#cbdce0" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Precision glowing nodes -->
+  <circle cx="575" cy="210" r="6" fill="#c8a26a"/>
+  <circle cx="575" cy="210" r="14" stroke="#c8a26a" stroke-opacity="0.4" stroke-width="1.5"/>
+  <circle cx="225" cy="390" r="5" fill="#2dd4bf"/>
+  <circle cx="225" cy="390" r="13" stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="1.5"/>
+</svg>

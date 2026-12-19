@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none" role="img" aria-label="Clear orthodontic aligners on porcelain surface">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7faf9"/>
+      <stop offset="55%" stop-color="#e7f2f0"/>
+      <stop offset="100%" stop-color="#d5e7e4"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="46%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#0d9488" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0f766e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pedestal" x1="200" y1="390" x2="600" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dce8e6"/>
+    </linearGradient>
+    <linearGradient id="alignerGlass" x1="210" y1="210" x2="590" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#ccfbf1" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5c897"/>
+      <stop offset="100%" stop-color="#b99055"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#spot)"/>
+
+  <!-- Soft emerald-teal architectural glass circle in background -->
+  <circle cx="585" cy="185" r="135" fill="#0f766e" fill-opacity="0.1"/>
+  <circle cx="585" cy="185" r="135" stroke="#0f766e" stroke-opacity="0.18" stroke-width="1.5"/>
+  <circle cx="215" cy="165" r="76" stroke="url(#gold)" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Minimalist porcelain pedestal -->
+  <ellipse cx="400" cy="452" rx="250" ry="64" fill="#0f766e" fill-opacity="0.08"/>
+  <ellipse cx="400" cy="436" rx="228" ry="56" fill="url(#pedestal)" stroke="#ffffff" stroke-width="2"/>
+
+  <!-- Subtle alignment guide arc -->
+  <path d="M180 342C220 205 310 156 400 156C490 156 580 205 620 342" stroke="url(#gold)" stroke-width="2" stroke-dasharray="6 8" opacity="0.6"/>
+
+  <!-- Upper Clear Aligner Tray (translucent horseshoe arch) -->
+  <path d="M214 344C214 238 292 182 400 182C508 182 586 238 586 344C586 378 564 402 536 402C510 402 496 382 492 350C486 298 450 264 400 264C350 264 314 298 308 350C304 382 290 402 264 402C236 402 214 378 214 344Z" fill="url(#alignerGlass)" stroke="#ffffff" stroke-width="3.5"/>
+
+  <!-- Sculpted translucent tooth segments inside aligner -->
+  <g stroke="#0f766e" stroke-opacity="0.28" stroke-width="2" fill="#ffffff" fill-opacity="0.28">
+    <path d="M366 188C388 184 412 184 434 188L430 258C410 255 390 255 370 258L366 188Z"/>
+    <path d="M312 204C330 196 348 191 366 188L370 258C354 261 340 266 326 274L312 204Z"/>
+    <path d="M434 188C452 191 470 196 488 204L474 274C460 266 446 261 430 258L434 188Z"/>
+    <path d="M262 238C276 222 294 211 312 204L326 274C316 284 308 296 304 310L262 238Z"/>
+    <path d="M488 204C506 211 524 222 538 238L496 310C492 296 484 284 474 274L488 204Z"/>
+  </g>
+
+  <!-- Crisp glassmorphic specular reflections -->
+  <path d="M250 318C262 246 318 202 396 198" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+  <path d="M448 204C498 216 534 248 552 294" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Subtle champagne sparkle accents -->
+  <path d="M624 224L628 236L640 240L628 244L624 256L620 244L608 240L620 236L624 224Z" fill="url(#gold)"/>
+  <path d="M186 248L189 256L197 259L189 262L186 270L183 262L175 259L183 256L186 248Z" fill="#0d9488" opacity="0.65"/>
+</svg>
