@@ -2,11 +2,10 @@ import { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  CalendarCheck,
   Sparkles,
 } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
 import { useApp } from '../context/AppContext';
+import { BookingSection } from './BookingSection';
 import {
   CLINIC_INFO,
   SERVICES,
@@ -190,45 +189,10 @@ export function ServicesPage() {
             })}
           </div>
 
-          {/* Bottom Consultation CTA Card */}
-          <div className="mt-14 rounded-3xl border border-line bg-[var(--primary)] px-6 py-10 text-center text-white shadow-lg dark:bg-[#1A2528] sm:px-10">
-            <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
-              {lang === 'ar'
-                ? 'غير متأكد من العلاج الأنسب لحالتك؟'
-                : 'Not sure which treatment fits your case best?'}
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-              {lang === 'ar'
-                ? 'احجز جلسة فحص وتشخيص شامل مع د. محمد ثروت عمارة لوضع خطة علاج واضحة ومناسبة لك.'
-                : 'Book a comprehensive consultation with Dr. Mohamed Tharwat Emara for a clear, personalized treatment plan.'}
-            </p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
-              <button
-                type="button"
-                onClick={() => selectServiceAndBook('diagnostics')}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-extrabold text-[#11191B] shadow-sm transition-[transform,background-color] duration-150 hover:bg-[var(--accent-hover)] active:scale-[0.98]"
-              >
-                <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-                <span>
-                  {lang === 'ar' ? 'احجز موعدك الآن' : 'Book Your Appointment'}
-                </span>
-              </button>
-
-              <a
-                href={CLINIC_INFO.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
-              >
-                <FaWhatsapp className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                <span>
-                  {lang === 'ar' ? 'استفسر عبر واتساب' : 'Ask via WhatsApp'}
-                </span>
-              </a>
-            </div>
-          </div>
         </div>
       </section>
+
+      <BookingSection />
     </div>
   );
 }

@@ -124,18 +124,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     const targetId = cleanHash.slice(1);
     window.requestAnimationFrame(() => {
-      window.setTimeout(() => {
-        const el = document.getElementById(targetId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 40);
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   }, [navigate]);
 
   const selectServiceAndBook = useCallback(
     (serviceId: string) => {
       setSelectedServiceId(serviceId);
+      if (page === 'services') {
+        const bookingEl = document.getElementById('booking');
+        if (bookingEl) {
+          bookingEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return;
+      }
       if (page !== 'home') {
         navigateTo('home', '#booking');
         return;

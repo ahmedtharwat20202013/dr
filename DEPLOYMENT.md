@@ -53,9 +53,28 @@ ALLOWED_ORIGINS=https://dr-tharwat-dental.com,https://www.dr-tharwat-dental.com
 
 Do not put DrCreative API secrets or private keys in `VITE_*` variables or browser code.
 
+## Apache/PHP Static Host (Hostinger)
+
+The `dist/` build includes:
+
+- `dist/.htaccess` to route booking API requests and React Router paths.
+- `dist/api/booking.php` as the server-side DrCreative booking proxy.
+
+Upload the complete contents of `dist/` directly to `public_html` (or the domain document root). Do not upload only the React assets. The hosting account must have Apache `mod_rewrite` enabled and PHP with the `curl` extension.
+
+The proxy is reached through same-origin `/api/booking/*` URLs, so no API secrets or `VITE_*` booking variables are required.
+
+After deployment, verify:
+
+```text
+https://your-domain/api/booking/context
+```
+
+A JSON response should be returned. An HTML Hostinger 404 page means the `.htaccess` or `api/booking.php` file was not deployed correctly.
+
 ## Static Hosting Warning
 
-Uploading only `dist/` to a static host will display the website, but the booking API proxy will not run.
+Uploading only `dist/` to a static host that does not run PHP or Node will display the website, but the booking API proxy will not run.
 
 Use one of:
 

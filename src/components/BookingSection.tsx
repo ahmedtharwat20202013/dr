@@ -12,6 +12,7 @@ import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } fro
 import { FaWhatsapp } from 'react-icons/fa';
 import { useApp } from '../context/AppContext';
 import { CLINIC_INFO, SERVICES } from '../data/clinicData';
+import { HoldButton } from './HoldButton';
 
 interface BookingDoctor {
   id: string;
@@ -501,9 +502,13 @@ export function BookingSection() {
   const [slots, setSlots] = useState<AvailabilitySlot[]>([]);
 
   const [formError, setFormError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [confirmationMessage, setConfirmationMessage] = useState('');
+  const bookingFormRef = useRef<HTMLFormElement>(null);
+  const [bookingStatus, setBookingStatus] = useState('');
+  const [bookingId, setBookingId] = useState<string | number | null>(null);
 
   const selectedSiteService = useMemo(
     () => SERVICES.find((s) => s.id === selectedServiceId) ?? null,
@@ -636,34 +641,50 @@ export function BookingSection() {
     e.preventDefault();
     setFormError('');
 
+    const requiredMessage = isAr ? 'مطلوب' : 'Required';
+    const errors: Record<string, string> = {};
+
     if (patientName.trim().length < 3) {
-      setFormError(
-        isAr
+      errors.name = patientName.trim()
+        ? isAr
           ? 'يرجى إدخال الاسم بالكامل (3 أحرف على الأقل).'
           : 'Please enter your full name (at least 3 characters).'
-      );
-      return;
+        : requiredMessage;
     }
     if (!isValidEgyptPhoneClient(phone)) {
-      setFormError(
-        isAr
+      errors.phone = phone.trim()
+        ? isAr
           ? 'يرجى إدخال رقم هاتف مصري صحيح (مثال: 010xxxxxxxx).'
           : 'Please enter a valid Egyptian mobile number.'
-      );
-      return;
+        : requiredMessage;
     }
     if (!doctorId || !preferredDate) {
+      errors.date = requiredMessage;
+    }
+    if (!selectedSlot) {
+      errors.time = requiredMessage;
+    }
+
+    setFieldErrors(errors);
+
+    if (Object.keys(errors).length > 0) {
+      const firstField = errors.name
+        ? 'bk-name'
+        : errors.phone
+          ? 'bk-phone'
+          : errors.date
+            ? 'bk-date'
+            : 'bk-time';
+      document.getElementById(firstField)?.focus();
       setFormError(
-        isAr ? 'يرجى اختيار الطبيب والتاريخ المناسب.' : 'Please select a doctor and date.'
+        isAr
+          ? 'يرجى استكمال الحقول المطلوبة قبل تأكيد الحجز.'
+          : 'Please complete the required fields before confirming.'
       );
       return;
     }
+
     if (!selectedSlot) {
-      setFormError(
-        isAr
-          ? 'يرجى اختيار الموعد المتاح من القائمة المنسدلة.'
-          : 'Please choose an available time slot.'
-      );
       return;
     }
 
@@ -689,7 +710,7 @@ export function BookingSection() {
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
+      if (!res.ok || data?.success === false) {
         throw new Error(
           data?.message ||
             (isAr ? 'تعذر إرسال طلب الحجز، يرجى المحاولة مرة أخرى.' : 'Booking request failed.')
@@ -698,9 +719,11 @@ export function BookingSection() {
       setConfirmationMessage(
         data?.message ||
           (isAr
-            ? 'تم تسجيل طلبك مباشرةً في نظام العيادة وسيتواصل معك فريق الاستقبال لتأكيد الموعد.'
-            : 'Your booking request is synced with our clinic schedule. Our team will confirm shortly.')
+            ? 'تم استلام طلب الحجز وسيتواصل معك فريق الاستقبال لتأكيد الموعد.'
+            : 'Your booking request was received. Our reception team will confirm shortly.')
       );
+      setBookingStatus(typeof data?.status === 'string' ? data.status : 'pending');
+      setBookingId(data?.booking_id ?? null);
       setSubmitted(true);
       setSelectedServiceId('');
     } catch (err) {
@@ -719,6 +742,8 @@ export function BookingSection() {
   const handleReset = () => {
     setSubmitted(false);
     setConfirmationMessage('');
+    setBookingStatus('');
+    setBookingId(null);
     setFormError('');
     setSelectedTimeLabel('');
     loadAvailability();
@@ -801,10 +826,15 @@ export function BookingSection() {
               <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
             </div>
             <h3 className="mt-5 text-2xl font-bold text-[#F2F0E8]">
-              {isAr ? 'تم إرسال طلب الحجز بنجاح' : 'Booking Request Received'}
+              {isAr ? 'تم استلام طلب الحجز' : 'Booking Request Received'}
             </h3>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#C9CEC5]">
               {confirmationMessage}
+            </p>
+            <p className="mt-3 text-xs font-bold text-[#AEBBA3]">
+              {isAr ? 'حالة الطلب: بانتظار تأكيد الاستقبال' : 'Status: Awaiting reception confirmation'}
+              {bookingId !== null ? ` • ${isAr ? 'رقم الطلب' : 'Request'} #${bookingId}` : ''}
+              {bookingStatus && bookingStatus !== 'pending' ? ` • ${bookingStatus}` : ''}
             </p>
 
             <div className="mx-auto mt-7 grid max-w-md gap-3 rounded-2xl border border-[#303936] bg-[#171B19] p-5 text-start sm:grid-cols-2">
@@ -852,6 +882,7 @@ export function BookingSection() {
         {/* Single-Page Booking Form */}
         {!contextLoading && !contextError && !submitted && (
           <form
+            ref={bookingFormRef}
             onSubmit={handleSubmit}
             noValidate
             className="space-y-5 rounded-3xl border border-[#303936] bg-[#111313] p-6 shadow-[0_28px_75px_-36px_rgba(0,0,0,0.75)] sm:p-9"
@@ -880,11 +911,18 @@ export function BookingSection() {
                   type="text"
                   autoComplete="name"
                   value={patientName}
-                  onChange={(e) => setPatientName(e.target.value)}
+                  onChange={(e) => {
+                    setPatientName(e.target.value);
+                    setFieldErrors((current) => ({ ...current, name: '' }));
+                  }}
+                  aria-invalid={Boolean(fieldErrors.name)}
                   placeholder={isAr ? 'اكتب اسمك' : 'Your full name'}
-                  className={inputClass}
+                  className={`${inputClass} ${fieldErrors.name ? 'border-[#E47D7D]' : ''}`}
                   required
                 />
+                {fieldErrors.name && (
+                  <p className="mt-1.5 text-xs font-medium text-[#E47D7D]">{fieldErrors.name}</p>
+                )}
               </div>
 
               <div>
@@ -898,11 +936,18 @@ export function BookingSection() {
                   dir="ltr"
                   autoComplete="tel"
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  onChange={(e) => {
+                    setPhone(e.target.value);
+                    setFieldErrors((current) => ({ ...current, phone: '' }));
+                  }}
+                  aria-invalid={Boolean(fieldErrors.phone)}
                   placeholder="010xxxxxxxx"
-                  className={`${inputClass} tabular-nums-data text-start`}
+                  className={`${inputClass} tabular-nums-data text-start ${fieldErrors.phone ? 'border-[#E47D7D]' : ''}`}
                   required
                 />
+                {fieldErrors.phone && (
+                  <p className="mt-1.5 text-xs font-medium text-[#E47D7D]">{fieldErrors.phone}</p>
+                )}
               </div>
             </div>
 
@@ -972,9 +1017,15 @@ export function BookingSection() {
                   value={preferredDate}
                   minIso={todayISO()}
                   isAr={isAr}
-                  onChange={(nextIso) => setPreferredDate(nextIso)}
-                  inputClass={inputClass}
+                  onChange={(nextIso) => {
+                    setPreferredDate(nextIso);
+                    setFieldErrors((current) => ({ ...current, date: '' }));
+                  }}
+                  inputClass={`${inputClass} ${fieldErrors.date ? 'border-[#E47D7D]' : ''}`}
                 />
+                {fieldErrors.date && (
+                  <p className="mt-1.5 text-xs font-medium text-[#E47D7D]">{fieldErrors.date}</p>
+                )}
               </div>
             </div>
 
@@ -992,11 +1043,15 @@ export function BookingSection() {
                 isAr={isAr}
                 onChange={(label) => {
                   setSelectedTimeLabel(label);
+                  setFieldErrors((current) => ({ ...current, time: '' }));
                   setFormError('');
                 }}
                 onRefresh={loadAvailability}
                 inputClass={inputClass}
               />
+              {fieldErrors.time && (
+                <p className="mt-1.5 text-xs font-medium text-[#E47D7D]">{fieldErrors.time}</p>
+              )}
               {slotsError && (
                 <p className="mt-1.5 text-xs text-[#E47D7D]">{slotsError}</p>
               )}
@@ -1032,23 +1087,28 @@ export function BookingSection() {
                 {CLINIC_INFO.workingHoursShort[lang]} • {CLINIC_INFO.closedDayLabel[lang]}
               </p>
 
-              <button
-                type="submit"
+              <HoldButton
                 disabled={submitting}
-                style={{ transitionTimingFunction: EASE_OUT }}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#AEBBA3] px-9 py-3.5 text-sm font-bold text-[#111313] shadow-[0_14px_30px_-14px_rgba(174,187,163,0.4)] transition-[transform,background-color] duration-150 hover:bg-[#9DAA9D] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
+                holdTime={650}
+                releaseTime={220}
+                resetAfter={900}
+                backgroundColor="transparent"
+                fillColor="#AEBBA3"
+                textColor="#F2F0E8"
+                fillTextColor="#111313"
+                radius={12}
+                success={submitted}
+                doneLabel={isAr ? 'تم الإرسال' : 'Request Sent'}
+                onHold={() => bookingFormRef.current?.requestSubmit()}
               >
-                {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                <span>
-                  {submitting
-                    ? isAr
-                      ? 'جاري التأكيد...'
-                      : 'Confirming...'
-                    : isAr
-                      ? 'تأكيد الحجز'
-                      : 'Confirm Booking'}
-                </span>
-              </button>
+                {submitting
+                  ? isAr
+                    ? 'جاري التأكيد...'
+                    : 'Confirming...'
+                  : isAr
+                    ? 'تأكيد الحجز'
+                    : 'Confirm Booking'}
+              </HoldButton>
             </div>
           </form>
         )}

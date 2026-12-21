@@ -240,7 +240,7 @@ export function AboutPage() {
             <div className="lg:col-span-5">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-surface-subtle">
                 <img
-                  src="/images/original/doctor-tharwat1.jpg"
+                  src={CLINIC_IMAGES.doctorPortrait}
                   alt={CLINIC_INFO.doctorTitle[lang]}
                   className="h-full w-full object-cover object-[50%_22%]"
                 />
@@ -442,7 +442,7 @@ export function AboutPage() {
       <section ref={ctaRef} className="about-cta-section px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="about-cta-card relative mx-auto min-h-[390px] max-w-7xl overflow-hidden rounded-[1.5rem] border border-white/10 text-center shadow-[var(--shadow-card)] sm:min-h-[430px]">
           <img
-            src="/images/original/website-cover-1785245613396-1.jpg"
+            src={CLINIC_IMAGES.banners[0]}
             alt={lang === 'ar' ? 'خدمات عيادة د. محمد ثروت عمارة' : 'Dr. Mohamed Tharwat dental clinic'}
             loading="lazy"
             className="about-cta-image absolute inset-0 h-full w-full object-cover object-center"

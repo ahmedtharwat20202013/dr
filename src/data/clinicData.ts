@@ -696,8 +696,8 @@ export const BEFORE_AFTER_DATA = {
       id: 'case-implants',
       serviceId: 'dental-implants',
       tabLabel: { ar: 'حالة زراعة الأسنان', en: 'Dental Implant Case' },
-      beforeImage: '/images/cases/beforeimpletent.JPG',
-      afterImage: '/images/cases/afterimpletent.JPG',
+      beforeImage: '/images/cases/beforeimpletent.webp',
+      afterImage: '/images/cases/afterimpletent.webp',
       beforeLabel: { ar: 'قبل التركيب', en: 'Before Crown' },
       afterLabel: { ar: 'بعد الزراعة', en: 'After Implant' },
       beforeAlt: {
@@ -741,8 +741,8 @@ export const BEFORE_AFTER_DATA = {
       id: 'case-cosmetic',
       serviceId: 'cosmetic',
       tabLabel: { ar: 'حالة تجميل الأسنان', en: 'Cosmetic Smile Case' },
-      beforeImage: '/images/cases/beforeBeautification.jpeg',
-      afterImage: '/images/cases/afterBeautification.jpeg',
+      beforeImage: '/images/cases/beforebeautification.webp',
+      afterImage: '/images/cases/afterbeautification.webp',
       beforeLabel: { ar: 'قبل التجميل', en: 'Before' },
       afterLabel: { ar: 'بعد التجميل', en: 'After' },
       beforeAlt: {
@@ -786,8 +786,8 @@ export const BEFORE_AFTER_DATA = {
       id: 'case-orthodontics',
       serviceId: 'orthodontics',
       tabLabel: { ar: 'حالة تقويم الأسنان', en: 'Orthodontics Case' },
-      beforeImage: '/images/cases/beforeorthodontics.jpeg',
-      afterImage: '/images/cases/afterorthodontics.jpeg',
+      beforeImage: '/images/cases/beforeorthodontics.webp',
+      afterImage: '/images/cases/afterorthodontics.webp',
       beforeLabel: { ar: 'قبل التقويم', en: 'Before' },
       afterLabel: { ar: 'بعد التقويم', en: 'After' },
       beforeAlt: {

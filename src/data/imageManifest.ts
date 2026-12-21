@@ -11,25 +11,25 @@ export type ServiceId =
   | 'conservative';
 
 export const CLINIC_IMAGES = {
-  logo: '/images/LOGO2.png',
-  doctorWordmark: '/images/DR%20M.png',
-  hero: '/images/hero-clinic.jpg',
-  doctorCutout: '/images/dr.png',
-  doctorPortrait: '/images/original/doctor-tharwat.jpg',
-  smileBefore: '/images/cases/beforeimpletent.JPG',
-  smileAfter: '/images/cases/afterimpletent.JPG',
+  logo: '/images/logo.webp',
+  doctorWordmark: '/images/dr-wordmark.webp',
+  hero: '/images/hero-clinic.webp',
+  doctorCutout: '/images/dr.webp',
+  doctorPortrait: '/images/doctor-portrait.webp',
+  smileBefore: '/images/cases/beforeimpletent.webp',
+  smileAfter: '/images/cases/afterimpletent.webp',
   cases: {
-    implantBefore: '/images/cases/beforeimpletent.JPG',
-    implantAfter: '/images/cases/afterimpletent.JPG',
-    cosmeticBefore: '/images/cases/beforeBeautification.jpeg',
-    cosmeticAfter: '/images/cases/afterBeautification.jpeg',
-    orthoBefore: '/images/cases/beforeorthodontics.jpeg',
-    orthoAfter: '/images/cases/afterorthodontics.jpeg',
+    implantBefore: '/images/cases/beforeimpletent.webp',
+    implantAfter: '/images/cases/afterimpletent.webp',
+    cosmeticBefore: '/images/cases/beforebeautification.webp',
+    cosmeticAfter: '/images/cases/afterbeautification.webp',
+    orthoBefore: '/images/cases/beforeorthodontics.webp',
+    orthoAfter: '/images/cases/afterorthodontics.webp',
   },
   banners: [
-    '/images/original/website-cover-1785245613396-1.jpg',
-    '/images/original/website-gallery-1785079728615-2.jpg',
-    '/images/original/website-gallery-1785079749256-3.jpg',
+    '/images/cover.webp',
+    '/images/cover.webp',
+    '/images/cover.webp',
   ],
   services: {
     diagnostics:

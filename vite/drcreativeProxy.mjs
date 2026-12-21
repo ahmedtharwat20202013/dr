@@ -355,15 +355,17 @@ export async function handleBookingRequest(req, res, next) {
         body: JSON.stringify(forwardPayload),
       });
       const result = await upstream.json().catch(() => ({}));
+      const upstreamSuccess = upstream.ok && result?.success !== false;
       const safeResult = {
-        success: upstream.ok,
+        success: upstreamSuccess,
         status: typeof result?.status === 'string' ? result.status : undefined,
         booking_id: result?.booking_id ?? result?.appointment_id ?? result?.id ?? null,
-        message: upstream.ok
+        message: upstreamSuccess
           ? (typeof result?.message === 'string' ? result.message : 'تم استلام طلب الحجز بنجاح.')
           : (typeof result?.message === 'string' ? result.message : 'تعذر إرسال طلب الحجز، يرجى المحاولة مرة أخرى.'),
       };
-      return sendJson(res, upstream.status, safeResult);
+      const responseStatus = upstreamSuccess ? upstream.status : (upstream.status >= 400 ? upstream.status : 422);
+      return sendJson(res, responseStatus, safeResult);
     } catch {
       return sendJson(res, 502, {
         message: 'تعذر إرسال طلب الحجز إلى DrCreative حاليًا.',

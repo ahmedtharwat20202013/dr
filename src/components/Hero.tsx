@@ -58,7 +58,7 @@ export function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-between overflow-hidden bg-[#111313]"
+      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden bg-[#111313]"
     >
       {/* Full-Bleed Luxury Dental Clinic Interior Background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
@@ -157,7 +157,7 @@ export function Hero() {
                 href="#booking"
                 className="cta-orbit-btn group w-full cursor-pointer transition-transform duration-200 active:scale-[0.98] sm:w-auto"
               >
-                <span className="cta-orbit-inner flex h-15 w-full items-center justify-center gap-3 bg-[#1A201E] px-10 text-base font-semibold text-[#F2F0E8] transition-colors duration-250 ease-out group-hover:bg-[#AEBBA3] group-hover:text-[#111313] sm:w-auto sm:text-lg">
+                <span className="cta-orbit-inner flex h-11 w-full items-center justify-center gap-3 rounded-xl bg-[#1A201E] px-10 text-base font-semibold text-[#F2F0E8] transition-colors duration-250 ease-out group-hover:bg-[#AEBBA3] group-hover:text-[#111313] sm:w-auto sm:text-base">
                   <CalendarCheck
                     className="h-5 w-5 shrink-0 text-[#AEBBA3] transition-colors duration-250 group-hover:text-[#111313]"
                     aria-hidden="true"
@@ -174,7 +174,7 @@ export function Hero() {
 
               <a
                 href={CLINIC_INFO.mobileHref}
-                className="group inline-flex h-15 items-center justify-center gap-2.5 border-b border-[#F2F0E8]/20 px-1 text-base font-medium text-[#F2F0E8] transition-colors duration-200 hover:border-[#AEBBA3] hover:text-[#AEBBA3] sm:justify-start sm:text-lg"
+                className="group inline-flex h-11 items-center justify-center gap-2.5 border-b border-[#F2F0E8]/20 px-1 text-base font-medium text-[#F2F0E8] transition-colors duration-200 hover:border-[#AEBBA3] hover:text-[#AEBBA3] sm:justify-start sm:text-base"
               >
                 <Phone className="h-5 w-5 text-[#AEBBA3]" aria-hidden="true" />
                 <span dir="ltr" className="tabular-nums-data tracking-wide">
