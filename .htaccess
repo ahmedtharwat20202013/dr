@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Serve the booking API through PHP on shared/Apache hosting.
+RewriteRule ^api/booking/(.*)$ api/booking.php/$1 [END,QSA]
+
+# SPA fallback for React Router routes.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
