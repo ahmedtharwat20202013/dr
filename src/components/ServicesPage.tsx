@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -9,27 +8,14 @@ import { BookingSection } from './BookingSection';
 import {
   CLINIC_INFO,
   SERVICES,
-  SERVICE_CATEGORIES,
-  type ServiceCategoryId,
 } from '../data/clinicData';
 import { getServiceImage } from '../data/imageManifest';
 
 export function ServicesPage() {
   const { lang, isRtl, navigateTo, selectServiceAndBook } = useApp();
-  const [activeCategory, setActiveCategory] = useState<ServiceCategoryId>('all');
 
   const BackArrow = isRtl ? ArrowRight : ArrowLeft;
   const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
-
-  const filteredServices =
-    activeCategory === 'all'
-      ? SERVICES
-      : SERVICES.filter((service) => service.category === activeCategory);
-
-  const countByCategory = (categoryId: ServiceCategoryId) =>
-    categoryId === 'all'
-      ? SERVICES.length
-      : SERVICES.filter((s) => s.category === categoryId).length;
 
   return (
     <div className="bg-surface">
@@ -79,47 +65,6 @@ export function ServicesPage() {
                 : 'Explore our full range of dental implants, aesthetics, orthodontics, prosthetics, and oral care—book any treatment directly with one click.'}
             </p>
           </div>
-
-          {/* Category Filter Tabs */}
-          <div
-            role="group"
-            aria-label={
-              lang === 'ar'
-                ? 'تصفية الخدمات حسب التخصص'
-                : 'Filter services by specialty'
-            }
-            className="mt-8 flex flex-wrap items-center gap-2.5"
-          >
-            {SERVICE_CATEGORIES.map((category) => {
-              const isActive = activeCategory === category.id;
-              const count = countByCategory(category.id);
-
-              return (
-                <button
-                  key={category.id}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => setActiveCategory(category.id)}
-                  className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-[transform,background-color,border-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] sm:text-sm ${
-                    isActive
-                      ? 'border-[var(--primary)] bg-[var(--primary)] text-white shadow-xs dark:border-[var(--accent)] dark:bg-[var(--accent)] dark:text-[#11191B]'
-                      : 'border-line bg-surface-elevated text-ink-secondary hover:border-line-strong hover:text-ink'
-                  }`}
-                >
-                  <span>{category.label[lang]}</span>
-                  <span
-                    className={`tabular-nums-data rounded-full px-2 py-0.5 text-xs ${
-                      isActive
-                        ? 'bg-white/20 text-white dark:bg-[#11191B]/20 dark:text-[#11191B]'
-                        : 'bg-surface-subtle text-ink-muted'
-                    }`}
-                  >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
         </div>
       </section>
 
@@ -127,7 +72,7 @@ export function ServicesPage() {
       <section className="py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredServices.map((service) => {
+            {SERVICES.map((service) => {
               const imageSrc = getServiceImage(service.imageKey);
 
               return (
