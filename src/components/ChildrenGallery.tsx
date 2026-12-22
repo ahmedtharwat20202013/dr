@@ -9,7 +9,7 @@ const GALLERY_IMAGES = Array.from({ length: 16 }, (_, index) => {
 
   return {
     id: `kids-${number}`,
-    src: `/kids/${encodeURIComponent(`كيدز ${number}`).replace(/%20/g, '%20')}.webp`,
+    src: `/kids/${number}.webp`,
     ratio: ratios[index % ratios.length],
     objectPosition: positions[index % positions.length],
     alt: {
