@@ -6,7 +6,6 @@ import {
   DOCTOR_CREDENTIALS,
 } from '../data/clinicData';
 import { CLINIC_IMAGES } from '../data/imageManifest';
-import { AnimatedCounter } from './AnimatedCounter';
 
 export function AboutDoctor() {
   const { lang } = useApp();
@@ -60,7 +59,7 @@ export function AboutDoctor() {
             </p>
 
             <div className="mt-5 inline-flex items-center gap-3 border-s-2 border-accent ps-4 py-1">
-              <AnimatedCounter value="7" duration={1800} className="text-4xl font-extrabold leading-none text-accent" />
+              <strong className="text-4xl font-extrabold leading-none text-accent">7</strong>
               <span className="text-xs font-extrabold leading-tight text-ink">
                 {lang === 'ar' ? 'سنوات خبرة' : 'Years Experience'}
               </span>
@@ -108,7 +107,7 @@ export function AboutDoctor() {
 
         {/* Trust Counters */}
         <dl className="mt-12 grid grid-cols-2 divide-x divide-line border-y border-line lg:mt-16 lg:grid-cols-4 rtl:divide-x-reverse">
-          {CLINIC_STATS.map((stat, index) => (
+          {CLINIC_STATS.map((stat) => (
             <div
               key={stat.id}
               className="px-3 py-7 text-center sm:px-5"
@@ -117,7 +116,7 @@ export function AboutDoctor() {
                 dir="ltr"
                 className="tabular-nums-data text-2xl font-extrabold text-brand sm:text-3xl"
               >
-                <AnimatedCounter value={stat.value[lang]} duration={2000 + index * 200} />
+                {stat.value[lang]}
               </dd>
               <dt className="mt-1.5 text-xs font-semibold text-ink-muted sm:text-sm">
                 {stat.label[lang]}
