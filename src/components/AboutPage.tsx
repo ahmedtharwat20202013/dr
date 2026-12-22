@@ -122,9 +122,17 @@ export function AboutPage() {
 
   return (
     <div className="bg-surface text-ink">
-      <section className="relative overflow-hidden border-b border-line bg-[#111313] text-[#F2F0E8]">
+      <section className="relative overflow-hidden border-b border-line">
+        <img
+          src={CLINIC_IMAGES.banners[0]}
+          alt={lang === 'ar' ? 'عيادة د. محمد ثروت عمارة' : 'Dr. Mohamed Tharwat Dental Clinic'}
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          aria-hidden="true"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-[#111313]/72" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#111313]/58 via-transparent to-[#111313]/15" />
         <div className="pointer-events-none absolute inset-y-0 start-[58%] hidden w-px bg-white/8 lg:block" />
-        <div className="mx-auto grid min-h-[680px] max-w-7xl items-stretch px-4 py-12 sm:px-6 lg:min-h-[720px] lg:grid-cols-12 lg:px-8 lg:py-16">
+        <div className="relative mx-auto grid min-h-[680px] max-w-7xl items-stretch px-4 py-12 sm:px-6 lg:min-h-[720px] lg:grid-cols-12 lg:px-8 lg:py-16">
           <div className="relative z-10 flex flex-col justify-center lg:col-span-7 lg:pe-14">
             <div className="mb-8 flex items-center gap-2 text-xs font-bold text-[#F2F0E8]/55">
               <button type="button" onClick={() => navigateTo('home')} className="transition-colors hover:text-[#AEBBA3]">
