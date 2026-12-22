@@ -11,7 +11,7 @@ export type ServiceId =
   | 'conservative';
 
 export const CLINIC_IMAGES = {
-  logo: '/images/clinic-logo.png',
+  logo: '/images/logo.webp',
   doctorWordmark: '/images/dr-wordmark.webp',
   hero: '/images/hero-clinic.webp',
   doctorCutout: '/images/dr.webp',
