@@ -123,76 +123,70 @@ export function AboutPage() {
   return (
     <div className="bg-surface text-ink">
       <section className="relative overflow-hidden border-b border-line">
+        {/* Full-bleed cover image background */}
         <img
           src={CLINIC_IMAGES.banners[0]}
           alt={lang === 'ar' ? 'عيادة د. محمد ثروت عمارة' : 'Dr. Mohamed Tharwat Dental Clinic'}
           className="absolute inset-0 h-full w-full object-cover object-center"
           aria-hidden="true"
         />
+        {/* Dark overlay for readability */}
         <div aria-hidden="true" className="absolute inset-0 bg-[#111313]/72" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#111313]/58 via-transparent to-[#111313]/15" />
-        <div className="pointer-events-none absolute inset-y-0 start-[58%] hidden w-px bg-white/8 lg:block" />
-        <div className="relative mx-auto grid min-h-[680px] max-w-7xl items-stretch px-4 py-12 sm:px-6 lg:min-h-[720px] lg:grid-cols-12 lg:px-8 lg:py-16">
-          <div className="relative z-10 flex flex-col justify-center lg:col-span-7 lg:pe-14">
-            <div className="mb-8 flex items-center gap-2 text-xs font-bold text-[#F2F0E8]/55">
-              <button type="button" onClick={() => navigateTo('home')} className="transition-colors hover:text-[#AEBBA3]">
+
+        {/* Hero content with cutout card design */}
+        <div className="relative mx-auto flex min-h-[680px] max-w-7xl items-center justify-center px-4 py-12 sm:px-6 lg:min-h-[720px] lg:px-8 lg:py-16">
+          <div className="relative z-10 w-full max-w-4xl px-6">
+            {/* Breadcrumb */}
+            <div className="mb-8 flex items-center justify-center gap-2 text-xs font-bold text-[#F2F0E8]/55">
+              <button
+                type="button"
+                onClick={() => navigateTo('home')}
+                className="transition-colors hover:text-[#AEBBA3]"
+              >
                 {lang === 'ar' ? 'الرئيسية' : 'Home'}
               </button>
               <span aria-hidden="true" className="text-[#AEBBA3]/60">/</span>
               <span className="text-[#AEBBA3]">{lang === 'ar' ? 'من نحن' : 'About Us'}</span>
             </div>
 
-            <p className="inline-flex w-fit items-center gap-2 border-s-2 border-[#AEBBA3] ps-3 text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#AEBBA3]">
-              {lang === 'ar' ? 'رعاية طبية شخصية' : 'PERSONAL DENTAL CARE'}
-            </p>
-            <h1 className="mt-6 max-w-[720px] text-[clamp(3.1rem,6.5vw,6.25rem)] font-extrabold leading-[0.92] text-[#F2F0E8]">
-              {lang === 'ar' ? 'ابتسامتك تستحق رعاية مختلفة.' : 'Your smile deserves care that feels different.'}
-            </h1>
-            <p className="mt-7 max-w-xl text-base leading-[1.9] text-[#F2F0E8]/72 sm:text-lg">
-              {lang === 'ar'
-                ? 'نؤمن أن رعاية الأسنان تبدأ بالاستماع لاحتياجاتك، وتستمر بالاهتمام بكل تفصيلة لتمنحك تجربة علاجية تجمع بين الثقة والراحة.'
-                : 'We believe dental care begins by listening to your needs and continues through every detail, creating a treatment experience built on trust and comfort.'}
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-5">
-              <button
-                type="button"
-                onClick={() => navigateTo('home', '#booking')}
-                className="inline-flex min-h-14 items-center gap-3 rounded-lg bg-[#AEBBA3] px-6 text-sm font-extrabold text-[#111313] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#CAD7BD]"
-              >
-                <CalendarCheck className="h-5 w-5" aria-hidden="true" />
-                <span>{lang === 'ar' ? 'احجز موعدك' : 'Book Your Visit'}</span>
-              </button>
-              <div className="flex items-center gap-3 border-s-2 border-[#AEBBA3]/70 ps-4">
-                <AnimatedCounter value="7" duration={1800} className="text-4xl font-extrabold leading-none text-[#AEBBA3]" />
-                <span className="text-xs font-extrabold leading-tight text-[#F2F0E8]/80">
-                  {lang === 'ar' ? 'سنوات خبرة' : 'Years Experience'}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative mt-10 lg:col-span-5 lg:mt-0 lg:ps-8">
-            <div className="relative h-[520px] overflow-hidden border border-white/10 bg-[#171B19] sm:h-[620px] lg:h-full lg:max-h-[680px]">
-              <img
-                src={CLINIC_IMAGES.doctorPortrait}
-                alt={CLINIC_INFO.doctorTitle[lang]}
-                className="h-full w-full object-cover object-[50%_28%]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#111313]/75 via-transparent to-transparent" />
-            </div>
-
-            <div className="absolute bottom-5 start-5 max-w-[310px] border-s-2 border-[#AEBBA3] bg-[#171B19]/95 px-5 py-4 backdrop-blur-md sm:start-7 lg:-start-5">
-              <p className="mb-1 text-[10px] font-extrabold text-[#AEBBA3]">
-                {lang === 'ar' ? 'الطبيب المسؤول' : 'Lead Dentist'}
+            {/* Cutout card with "من نحن" */}
+            <div
+              className="relative rounded-[1.5rem] border border-white/10 bg-[#111313]/60 backdrop-blur-xl p-10 sm:p-14 lg:p-20 text-center"
+              style={{ boxShadow: '0 24px 48px -12px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05)' }}
+            >
+              {/* Subtitle */}
+              <p className="inline-flex w-fit items-center gap-2 border-s-2 border-[#AEBBA3] ps-3 text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#AEBBA3] mx-auto">
+                {lang === 'ar' ? 'رعاية طبية شخصية' : 'PERSONAL DENTAL CARE'}
               </p>
-              <p className="text-base font-extrabold text-[#F2F0E8]">{CLINIC_INFO.doctorTitle[lang]}</p>
-              <p className="mt-1 text-xs leading-relaxed text-[#F2F0E8]/65">{CLINIC_INFO.specialty[lang]}</p>
+
+              {/* Main heading in cutout */}
+              <h1
+                className="mt-6 text-[clamp(3.5rem,8vw,7rem)] font-extrabold leading-[0.9] text-[#F2F0E8]"
+                style={{ textShadow: '0 4px 24px rgba(0,0,0,0.6)' }}
+              >
+                {lang === 'ar' ? 'من نحن' : 'About Us'}
+              </h1>
+
+              {/* Decorative line */}
+              <div className="mt-8 flex items-center justify-center gap-4">
+                <div className="h-px w-24 bg-gradient-to-r from-transparent via-[#AEBBA3]/60 to-transparent" aria-hidden="true" />
+                <div className="h-px w-px aspect-square bg-[#AEBBA3]/40 rounded-full" aria-hidden="true" />
+                <div className="h-px w-24 bg-gradient-to-l from-transparent via-[#AEBBA3]/60 to-transparent" aria-hidden="true" />
+              </div>
+
+              {/* Description */}
+              <p className="mt-8 max-w-2xl mx-auto text-base leading-[1.9] text-[#F2F0E8]/72 sm:text-lg">
+                {lang === 'ar'
+                  ? 'نؤمن أن رعاية الأسنان تبدأ بالاستماع لاحتياجاتك، وتستمر بالاهتمام بكل تفصيلة لتمنحك تجربة علاجية تجمع بين الثقة والراحة.'
+                  : 'We believe dental care begins by listening to your needs and continues through every detail, creating a treatment experience built on trust and comfort.'}
+              </p>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-white/10">
+        {/* Stats bar at bottom of hero */}
+        <div className="absolute bottom-0 left-0 right-0 border-t border-white/10 px-4 sm:px-6 lg:px-8">
           <dl className="mx-auto grid max-w-7xl grid-cols-2 px-4 sm:px-6 lg:grid-cols-4 lg:px-8 rtl:divide-x-reverse">
             {[
               { value: '7+', label: lang === 'ar' ? 'سنوات خبرة' : 'Years Experience' },
