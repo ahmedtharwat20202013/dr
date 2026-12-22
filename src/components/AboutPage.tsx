@@ -54,12 +54,12 @@ export function AboutPage() {
   return (
     <div className="bg-[#111313] text-[#F2F0E8]">
       {/* Hero Section */}
-      <section className="mx-auto max-w-7xl px-2 sm:px-3 lg:px-4 py-8 sm:py-10 lg:py-12">
-        <div className="relative h-[240px] w-full overflow-hidden rounded-[1.25rem] sm:h-[300px] sm:rounded-[1.5rem] lg:h-[360px] lg:rounded-[1.75rem]">
+      <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
+        <div className="relative h-[600px] sm:h-[800px] lg:h-[950px] w-full overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] lg:rounded-[2rem]">
           <img
             src={CLINIC_IMAGES.banners[0]}
             alt={lang === 'ar' ? 'عيادة د. محمد ثروت عمارة' : 'Dr. Mohamed Tharwat Dental Clinic'}
-            className="h-full w-full object-cover object-[center_25%] brightness-[0.82] contrast-[1.06] saturate-[0.78]"
+            className="h-full w-full object-cover object-[center_40%] brightness-[0.82] contrast-[1.06] saturate-[0.78]"
           />
 
           {/* Subtle dark vignette to blend the banner into the dark site theme */}
