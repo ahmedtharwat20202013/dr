@@ -16,6 +16,7 @@ import {
   SERVICES,
 } from '../data/clinicData';
 import { CLINIC_IMAGES, getServiceImage } from '../data/imageManifest';
+import { AnimatedCounter } from './AnimatedCounter';
 
 export function AboutPage() {
   const { lang, navigateTo } = useApp();
@@ -155,7 +156,7 @@ export function AboutPage() {
                 <span>{lang === 'ar' ? 'احجز موعدك' : 'Book Your Visit'}</span>
               </button>
               <div className="flex items-center gap-3 border-s-2 border-[#AEBBA3]/70 ps-4">
-                <strong className="text-4xl font-extrabold leading-none text-[#AEBBA3]">7</strong>
+                <AnimatedCounter value="7" duration={1800} className="text-4xl font-extrabold leading-none text-[#AEBBA3]" />
                 <span className="text-xs font-extrabold leading-tight text-[#F2F0E8]/80">
                   {lang === 'ar' ? 'سنوات خبرة' : 'Years Experience'}
                 </span>
@@ -188,11 +189,13 @@ export function AboutPage() {
             {[
               { value: '7+', label: lang === 'ar' ? 'سنوات خبرة' : 'Years Experience' },
               { value: '5.0', label: lang === 'ar' ? 'تقييم المرضى' : 'Patient Rating' },
-              { value: '24/7', label: lang === 'ar' ? 'متابعة واتساب' : 'WhatsApp Follow-up' },
+              { value: '7', label: lang === 'ar' ? 'شهادات معتمدة' : 'Accredited Certificates' },
               { value: '100%', label: lang === 'ar' ? 'تعقيم واحترافية' : 'Sterile & Professional' },
             ].map((stat, index) => (
               <div key={stat.label} className={`px-3 py-5 text-center sm:px-5 lg:py-6 ${index % 2 !== 0 ? 'border-s border-white/10' : ''} ${index >= 2 ? 'border-t border-white/10 lg:border-t-0' : ''} ${index > 0 ? 'lg:border-s lg:border-white/10' : ''}`}>
-                <dd dir="ltr" className="text-xl font-extrabold text-[#AEBBA3] sm:text-2xl">{stat.value}</dd>
+                <dd dir="ltr" className="text-xl font-extrabold text-[#AEBBA3] sm:text-2xl">
+                  <AnimatedCounter value={stat.value} duration={2000} />
+                </dd>
                 <dt className="mt-1 text-[11px] font-bold text-[#F2F0E8]/55 sm:text-xs">{stat.label}</dt>
               </div>
             ))}
@@ -245,7 +248,7 @@ export function AboutPage() {
                   className="h-full w-full object-cover object-[50%_22%]"
                 />
                 <span className="absolute bottom-5 start-5 flex items-center gap-2 border-s-2 border-accent bg-surface-elevated/90 px-4 py-3 text-ink backdrop-blur-sm">
-                  <strong className="text-2xl font-extrabold leading-none text-accent">7</strong>
+                  <AnimatedCounter value="7" duration={1800} className="text-2xl font-extrabold leading-none text-accent" />
                   <span className="text-xs font-extrabold">
                     {lang === 'ar' ? 'سنوات خبرة' : 'Years Experience'}
                   </span>
@@ -267,7 +270,7 @@ export function AboutPage() {
                   {CLINIC_INFO.specialty[lang]}
                 </p>
                 <div className="mt-5 inline-flex items-center gap-3 border-s-2 border-accent ps-4">
-                  <strong className="text-4xl font-extrabold leading-none text-accent">7</strong>
+                  <AnimatedCounter value="7" duration={1800} className="text-4xl font-extrabold leading-none text-accent" />
                   <span className="text-sm font-extrabold text-ink">
                     {lang === 'ar' ? 'سنوات خبرة' : 'Years Experience'}
                   </span>

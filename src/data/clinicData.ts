@@ -422,9 +422,9 @@ export const CLINIC_STATS: readonly ClinicStat[] = [
     label: { ar: 'مريض سعيد بابتسامته', en: 'Happy Patients' },
   },
   {
-    id: 'services',
-    value: { ar: '4', en: '4' },
-    label: { ar: 'تخصصات رئيسية متكاملة', en: 'Core Dental Specialties' },
+    id: 'certificates',
+    value: { ar: '7', en: '7' },
+    label: { ar: 'شهادات معتمدة', en: 'Accredited Certificates' },
   },
   {
     id: 'sterilization',
