@@ -1,4 +1,3 @@
-
 import { useApp } from '../context/AppContext';
 import { CLINIC_IMAGES } from '../data/imageManifest';
 
@@ -56,12 +55,12 @@ export function AboutPage() {
     <div className="bg-[#111313] text-[#F2F0E8]">
       {/* Hero Section */}
       <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
-        <div className="relative w-full overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] lg:rounded-[2rem] h-[clamp(450px,65vh,850px)]">
+        <div className="relative w-full overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] lg:rounded-[2rem] aspect-video md:h-[clamp(450px,65vh,850px)]">
           <img
             src={CLINIC_IMAGES.banners[0]}
             alt={lang === 'ar' ? 'عيادة د. محمد ثروت عمارة' : 'Dr. Mohamed Tharwat Dental Clinic'}
-            className="h-full w-full object-cover brightness-[0.82] contrast-[1.06] saturate-[0.78]"
-            style={{ objectPosition: 'center 60%' }}
+            className="h-full w-full object-cover md:translate-y-[8%] brightness-[0.82] contrast-[1.06] saturate-[0.78]"
+            style={{ objectPosition: 'center 0%' }}
           />
 
           {/* Subtle dark vignette to blend the banner into the dark site theme */}
@@ -90,7 +89,7 @@ export function AboutPage() {
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
-              className={`pointer-events-none absolute bottom-0 ${lang === 'ar' ? '-left-5 rotate-90' : '-right-5'} h-5 w-5 fill-[#111313}`}
+              className={`pointer-events-none absolute bottom-0 ${lang === 'ar' ? '-left-5 rotate-90' : '-right-5'} h-5 w-5 fill-[#111313]`}
             >
               <path d="M0 0v24h24C10.745 24 0 13.255 0 0Z" />
             </svg>
