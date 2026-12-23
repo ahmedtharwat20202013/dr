@@ -52,7 +52,7 @@ export function Footer() {
           {/* Clinic Summary */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-15 w-15 shrink-0 items-center justify-center">
+              <span className="flex h-16 w-16 md:h-20 md:w-20 shrink-0 items-center justify-center">
                 <img
                   src={CLINIC_IMAGES.logo}
                   alt={CLINIC_INFO.clinicName[lang]}
@@ -151,7 +151,7 @@ export function Footer() {
             <img
               src="/images/Signature-4.png"
               alt={lang === 'ar' ? 'توقيع الدكتور' : 'Doctor signature'}
-           className="h-50 w-auto max-w-[300px] -mt-8 -mb-12 md:mt-0 md:mb-0 md:h-45 md:max-w-[450px] object-contain brightness-0 invert opacity-85 pt-2 translate-x-4 md:-translate-x-15 md:translate-y-12"
+              className="h-50 w-auto max-w-[300px] -mt-8 -mb-12 md:mt-0 md:mb-0 md:h-45 md:max-w-[450px] object-contain brightness-0 invert opacity-85 pt-2 translate-x-4 md:-translate-x-15 md:translate-y-12"
               loading="lazy"
             />
           </div>
