@@ -1,231 +1,212 @@
-import { useEffect } from "react";
 
-const AboutPage = () => {
-  // Scroll to top on mount
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
+import { useApp } from '../context/AppContext';
+import { CLINIC_IMAGES } from '../data/imageManifest';
+
+export function AboutPage() {
+  const { lang } = useApp();
+
+  const doctorBio = {
+    ar: {
+      name: 'دكتور محمد ثروت عمارة',
+      title: 'طبيب أسنان – خبرة واهتمام بابتسامتك',
+      paragraphs: [
+        'يؤمن د. محمد ثروت عمارة بأن العناية بالأسنان لا تقتصر على العلاج فقط، بل تبدأ بالاهتمام براحة المريض وفهم احتياجاته وتقديم الرعاية المناسبة له.',
+        'يحرص على توفير تجربة علاجية تجمع بين الدقة الطبية والاهتمام بأدق التفاصيل، مع التركيز على راحة المريض ومساعدته في الوصول إلى ابتسامة صحية وجميلة، في بيئة طبية مريحة واحترافية.',
+        'ابتسامتك تستحق عناية خاصة.',
+      ],
+    },
+    en: {
+      name: 'Dr. Mohamed Tharwat Emara',
+      title: 'Dentist – Dedicated to Your Smile',
+      paragraphs: [
+        'Dr. Mohamed Tharwat Emara believes that dental care goes beyond treatment. It begins with understanding each patient\'s needs, ensuring their comfort, and providing personalized care.',
+        'He is committed to delivering a professional dental experience built on clinical precision, attention to detail, and a patient-centered approach, helping every patient achieve a healthier and more confident smile in a welcoming and comfortable environment.',
+        'Your smile deserves exceptional care.',
+      ],
+    },
+  };
+
+  const missionVision = {
+    ar: {
+      vision: {
+        heading: 'رؤيتنا',
+        text: 'نحو ابتسامة صحية تدوم بثقة. نسعى إلى أن نكون وجهة موثوقة في طب الأسنان، من خلال تقديم رعاية طبية تهتم بصحة الفم والأسنان، وتضع راحة المريض واحتياجاته في مقدمة أولوياتها.',
+      },
+      mission: {
+        heading: 'رسالتنا',
+        text: 'رعاية متكاملة تبدأ بالاهتمام بك. نلتزم بتقديم تجربة علاجية قائمة على الدقة والاهتمام بالتفاصيل، وفهم احتياجات كل مريض، مع الحرص على توفير بيئة مريحة ورعاية طبية تليق بثقته.',
+      },
+    },
+    en: {
+      vision: {
+        heading: 'Our Vision',
+        text: 'Creating healthier smiles that last. Our vision is to become a trusted destination for dental care by providing quality treatment that prioritizes oral health, patient comfort, and individual needs.',
+      },
+      mission: {
+        heading: 'Our Mission',
+        text: 'Comprehensive care that begins with you. We are committed to delivering a thoughtful dental experience built on clinical precision, attention to detail, and an understanding of every patient\'s needs, while maintaining a welcoming and comfortable environment.',
+      },
+    },
+  };
+
+  const bio = doctorBio[lang];
+  const mv = missionVision[lang];
 
   return (
-    <main dir="rtl" className="min-h-screen bg-white text-gray-800 font-[Cairo,sans-serif]">
-      {/* ============= HERO SECTION ============= */}
-      <section className="relative w-full">
-        {/* الحاوية: ارتفاع مرن بـ min-height بدل h-[clamp()] */}
-        <div
-          className="
-            relative w-full
-            min-h-[700px] md:min-h-[800px] lg:min-h-[900px]
-            flex items-center
-            overflow-hidden
-          "
-        >
-          {/* الصورة الخلفية - محركة لأسفل عبر translate-y + scale */}
+    <div className="bg-[#111313] text-[#F2F0E8]">
+      {/* Hero Section */}
+      <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
+        <div className="relative w-full overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] lg:rounded-[2rem] h-[clamp(450px,65vh,850px)]">
           <img
-            src="/images/about-hero.jpg"
-            alt="عيادة الأسنان"
-            className="
-              absolute inset-0 w-full h-full
-              object-cover
-              object-center
-              translate-y-12
-              scale-110
-              z-0
-            "
+            src={CLINIC_IMAGES.banners[0]}
+            alt={lang === 'ar' ? 'عيادة د. محمد ثروت عمارة' : 'Dr. Mohamed Tharwat Dental Clinic'}
+            className="h-full w-full object-cover brightness-[0.82] contrast-[1.06] saturate-[0.78]"
+            style={{ objectPosition: 'center 60%' }}
           />
 
-          {/* طبقة تعتيم فوق الصورة لتحسين وضوح النص */}
-          <div className="absolute inset-0 bg-gradient-to-l from-black/70 via-black/40 to-black/10 z-10" />
+          {/* Subtle dark vignette to blend the banner into the dark site theme */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111313]/55 via-transparent to-[#111313]/25"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[#111313]/20"
+          />
 
-          {/* محتوى الهيرو */}
-          <div className="relative z-20 container mx-auto px-6 md:px-12 max-w-6xl py-16">
-            <div className="max-w-2xl text-white">
-              <span className="inline-block mb-4 px-4 py-1 rounded-full bg-white/15 backdrop-blur-sm text-sm tracking-wide">
-                من نحن
-              </span>
-
-              <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
-                رعاية أسنان متكاملة <br />
-                بأحدث التقنيات و<span className="text-teal-300">أيدٍ خبيرة</span>
-              </h1>
-
-              <p className="text-base md:text-lg text-white/85 leading-relaxed mb-8">
-                في عيادتنا نؤمن أن الابتسامة الصحية تبدأ بالثقة. نقدم لك تجربة
-                علاجية مريحة وآمنة باستخدام أحدث الأجهزة وأفضل الخامات، مع فريق
-                طبي متخصص يهتم بأدق التفاصيل.
-              </p>
-
-              <div className="flex flex-wrap gap-4">
-                <a
-                  href="/contact"
-                  className="px-7 py-3 rounded-full bg-teal-500 hover:bg-teal-600 transition-colors font-semibold text-white shadow-lg shadow-teal-500/30"
-                >
-                  احجز موعدك
-                </a>
-                <a
-                  href="/services"
-                  className="px-7 py-3 rounded-full border border-white/60 hover:bg-white/10 transition-colors font-semibold text-white"
-                >
-                  خدماتنا
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============= STATS SECTION ============= */}
-      <section className="container mx-auto px-6 md:px-12 max-w-6xl -mt-12 relative z-30">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-gray-100">
-          {[
-            { num: "+15", label: "سنة خبرة" },
-            { num: "+5000", label: "مريض سعيد" },
-            { num: "+12", label: "طبيب متخصص" },
-            { num: "99%", label: "نسبة رضا" },
-          ].map((s, i) => (
-            <div key={i} className="text-center">
-              <div className="text-2xl md:text-3xl font-extrabold text-teal-600">
-                {s.num}
-              </div>
-              <div className="text-sm text-gray-500 mt-1">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ============= STORY SECTION ============= */}
-      <section className="container mx-auto px-6 md:px-12 max-w-6xl py-20 md:py-28">
-        <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-          <div>
-            <span className="text-teal-600 font-semibold text-sm tracking-wider">
-              قصتنا
-            </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold mt-2 mb-6 leading-snug">
-              بدأنا بحلم بسيط: <br />
-              ابتسامة صحية للجميع
-            </h2>
-            <p className="text-gray-600 leading-relaxed mb-4">
-              تأسست العيادة منذ أكثر من خمسة عشر عامًا بهدف تقديم رعاية أسنان
-              عالية الجودة في بيئة مريحة وآمنة. منذ اليوم الأول، كان شغفنا هو
-              مساعدة المرضى على استعادة ثقتهم بابتساماتهم.
-            </p>
-            <p className="text-gray-600 leading-relaxed mb-6">
-              اليوم، نفخر بفريق من نخبة الأطباء والمتخصصين، ونستخدم أحدث
-              التقنيات الرقمية في التشخيص والعلاج لنضمن لك تجربة دقيقة وغير
-              مؤلمة.
-            </p>
-            <ul className="space-y-3">
-              {[
-                "تعقيم كامل وفق المعايير العالمية",
-                "أجهزة تشخيص رقمية حديثة",
-                "خطط علاجية مخصصة لكل مريض",
-                "متابعة ما بعد العلاج",
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center text-sm font-bold">
-                    ✓
-                  </span>
-                  <span className="text-gray-700">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="relative">
-            <img
-              src="/images/about-story.jpg"
-              alt="فريق العيادة"
-              className="rounded-2xl shadow-xl w-full h-[420px] object-cover"
-            />
-            <div className="absolute -bottom-6 -right-6 bg-teal-600 text-white rounded-2xl p-6 shadow-xl hidden md:block">
-              <div className="text-3xl font-extrabold">+15</div>
-              <div className="text-sm opacity-90">سنة من الثقة</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============= VALUES SECTION ============= */}
-      <section className="bg-gray-50 py-20 md:py-28">
-        <div className="container mx-auto px-6 md:px-12 max-w-6xl">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-teal-600 font-semibold text-sm tracking-wider">
-              قيمنا
-            </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold mt-2 mb-4">
-              لماذا تختارنا؟
-            </h2>
-            <p className="text-gray-600">
-              نلتزم بتقديم أعلى معايير الجودة والرعاية في كل خطوة من رحلتك
-              العلاجية.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                title: "خبرة واسعة",
-                desc: "فريق من الأطباء المتخصصين بخبرة تفوق 15 عامًا في جميع تخصصات طب الأسنان.",
-                icon: "🦷",
-              },
-              {
-                title: "تقنيات حديثة",
-                desc: "أجهزة تصوير رقمي، ليزر، وتقنيات علاجية متطورة تضمن نتائج دقيقة ونتائج أسرع.",
-                icon: "⚙️",
-              },
-              {
-                title: "راحة المريض",
-                desc: "بيئة هادئة ومريحة، وخطط علاجية مدروسة تناسب حالتك وميزانيتك.",
-                icon: "❤️",
-              },
-              {
-                title: "تعقيم صارم",
-                desc: "نطبق أعلى معايير التعقيم العالمية للحفاظ على سلامتك في كل زيارة.",
-                icon: "🛡️",
-              },
-              {
-                title: "أسعار واضحة",
-                desc: "شفافية كاملة في التسعير بدون أي تكاليف خفية، مع خطط تقسيط مرنة.",
-                icon: "💳",
-              },
-              {
-                title: "متابعة مستمرة",
-                desc: "نتابع حالتك بعد العلاج ونقدم لك الإرشادات اللازمة للحفاظ على النتائج.",
-                icon: "📞",
-              },
-            ].map((v, i) => (
-              <div
-                key={i}
-                className="bg-white rounded-2xl p-7 shadow-sm hover:shadow-lg transition-shadow border border-gray-100"
-              >
-                <div className="text-4xl mb-4">{v.icon}</div>
-                <h3 className="font-bold text-lg mb-2">{v.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{v.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============= CTA SECTION ============= */}
-      <section className="container mx-auto px-6 md:px-12 max-w-6xl py-20">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-l from-teal-600 to-teal-500 p-10 md:p-16 text-center text-white shadow-2xl">
-          <h2 className="text-2xl md:text-4xl font-extrabold mb-4">
-            جاهز لابتسامة جديدة؟
-          </h2>
-          <p className="text-white/90 mb-8 max-w-xl mx-auto">
-            احجز استشارتك المجانية اليوم ودع فريقنا يضع لك خطة علاجية تناسب
-            احتياجاتك.
-          </p>
-          <a
-            href="/contact"
-            className="inline-block px-8 py-3 rounded-full bg-white text-teal-600 font-bold hover:bg-gray-100 transition-colors shadow-lg"
+          {/* Bottom cutout notch - LTR: left, RTL: right */}
+          <div
+            className={`absolute bottom-0 ${lang === 'ar' ? 'right-0 rounded-tl-[1.5rem] sm:rounded-tl-[2rem]' : 'left-0 rounded-tr-[1.5rem] sm:rounded-tr-[2rem]'} bg-[#111313] pb-3 px-5 pt-4 sm:pb-4 sm:px-6 sm:pt-5 lg:pb-5 lg:px-8 lg:pt-6`}
           >
-            احجز موعد
-          </a>
+            {/* Smooth concave corner above the notch */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className={`pointer-events-none absolute -top-5 ${lang === 'ar' ? 'right-0' : 'left-0'} h-5 w-5 fill-[#111313] ${lang === 'ar' ? '' : '-rotate-90'}`}
+            >
+              <path d="M0 0v24h24C10.745 24 0 13.255 0 0Z" />
+            </svg>
+            {/* Smooth concave corner to the side of the notch */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className={`pointer-events-none absolute bottom-0 ${lang === 'ar' ? '-left-5 rotate-90' : '-right-5'} h-5 w-5 fill-[#111313}`}
+            >
+              <path d="M0 0v24h24C10.745 24 0 13.255 0 0Z" />
+            </svg>
+
+            <h1 className={`text-3xl font-extrabold leading-none text-[#AEBBA3] sm:text-4xl lg:text-[2.85rem] ${lang === 'ar' ? 'text-right' : 'text-left'}`}>
+              {lang === 'ar' ? 'من نحن' : 'About Us'}
+            </h1>
+          </div>
         </div>
       </section>
-    </main>
-  );
-};
 
-export default AboutPage;
+      {/* Doctor Bio Section */}
+      <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
+        <div className="grid gap-8 sm:grid-cols-2">
+          {/* Image - ALWAYS on the right (order-2) */}
+          <div
+            className="relative h-[400px] w-full overflow-hidden rounded-[1.5rem] bg-[#171B19] lg:h-[520px] order-2"
+          >
+            <img
+              src="/images/about-doctor-placeholder.webp"
+              alt={lang === 'ar' ? 'د. محمد ثروت عمارة' : 'Dr. Mohamed Tharwat Emara'}
+              className="h-full w-full object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111313]/60 via-transparent to-transparent"
+            />
+          </div>
+
+          {/* Text content - ALWAYS on the left (order-1) */}
+          <div
+            className={`flex flex-col justify-center gap-6 ${lang === 'ar' ? 'text-right' : 'text-left'} order-1`}
+          >
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#AEBBA3]">
+              {lang === 'ar' ? 'تعرف على الطبيب' : 'Meet the Doctor'}
+            </p>
+            <h2 className={`font-semibold leading-[1.15] tracking-tight text-[#F2F0E8] ${lang === 'ar' ? 'w-full' : 'text-3xl sm:text-4xl lg:text-5xl'}`}>
+              {lang === 'ar' ? (
+                <>
+                  <span className="sr-only">دكتور محمد ثروت عمارة</span>
+                  <span className="mx-auto inline-flex w-fit max-w-full flex-col items-center lg:mx-0">
+                    <span className="relative z-10 text-[2.15rem] font-bold leading-none tracking-wide text-[#AEBBA3] sm:text-[2.75rem] lg:text-[3.15rem] xl:text-[3.45rem]">
+                      دكتور
+                    </span>
+                    <img
+                      src={CLINIC_IMAGES.doctorWordmark}
+                      alt="محمد ثروت عمارة"
+                      className="mt-2 h-auto w-[320px] max-w-full object-contain sm:mt-2.5 sm:w-[420px] lg:w-[500px] xl:w-[560px]"
+                    />
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="block whitespace-nowrap text-3xl font-extrabold leading-[1.1] sm:text-4xl lg:text-5xl">
+                    Dr. Mohamed Tharwat
+                  </span>
+                </>
+              )}
+            </h2>
+            <p className="text-base font-medium text-[#F2F0E8]/80 sm:text-lg">
+              {bio.title}
+            </p>
+            <div className="space-y-5 text-[#F2F0E8]/70 leading-[1.85] sm:text-lg">
+              {bio.paragraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Mission & Vision Section */}
+      <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-28 lg:px-8 lg:py-32 border-t border-white/10">
+        <div className="grid gap-8 sm:grid-cols-2 items-center">
+          {/* Single Image - Both RTL & LTR: left (order-1) */}
+          <div
+            className="relative h-[520px] w-full overflow-hidden rounded-[1.5rem] bg-[#171B19] lg:h-[640px] order-1"
+          >
+            <img
+              src="/images/mission-vision-placeholder.webp"
+              alt={`${mv.vision.heading} & ${mv.mission.heading}`}
+              className="h-full w-full object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111313]/60 via-transparent to-transparent"
+            />
+          </div>
+
+          {/* Stacked Text Content - Both RTL & LTR: right (order-2) */}
+          <div
+            className={`flex flex-col justify-center gap-8 ${lang === 'ar' ? 'text-right' : 'text-left'} order-2`}
+          >
+            {/* Vision */}
+            <div className="space-y-3">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#AEBBA3]">
+                {lang === 'ar' ? 'رؤية' : 'Vision'}
+              </p>
+              <h3 className="text-2xl font-extrabold leading-[1.2] text-[#F2F0E8] sm:text-3xl">{mv.vision.heading}</h3>
+              <p className="text-[#F2F0E8]/70 leading-[1.85] sm:text-lg">{mv.vision.text}</p>
+            </div>
+
+            {/* Divider */}
+            <div className="w-24 h-px bg-gradient-to-r from-transparent via-[#AEBBA3]/60 to-transparent" />
+
+            {/* Mission */}
+            <div className="space-y-3">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#AEBBA3]">
+                {lang === 'ar' ? 'رسالة' : 'Mission'}
+              </p>
+              <h3 className="text-2xl font-extrabold leading-[1.2] text-[#F2F0E8] sm:text-3xl">{mv.mission.heading}</h3>
+              <p className="text-[#F2F0E8]/70 leading-[1.85] sm:text-lg">{mv.mission.text}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
