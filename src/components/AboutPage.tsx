@@ -103,15 +103,15 @@ export function AboutPage() {
 
       {/* Doctor Bio Section */}
       <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
-        <div className="grid gap-8 sm:grid-cols-2">
+        <div className="grid items-center gap-8 sm:grid-cols-2">
           {/* Image - ALWAYS on the right (order-2) */}
           <div
-            className="relative h-[400px] w-full overflow-hidden rounded-[1.5rem] bg-[#171B19] lg:h-[520px] order-2"
+            className="relative w-full overflow-hidden rounded-[1.5rem] bg-[#171B19] order-2"
           >
             <img
               src="/images/about-doctor-placeholder.webp"
               alt={lang === 'ar' ? 'د. محمد ثروت عمارة' : 'Dr. Mohamed Tharwat Emara'}
-              className="h-full w-full object-cover object-center"
+              className="block w-full h-auto"
             />
             <div
               aria-hidden="true"
@@ -166,12 +166,12 @@ export function AboutPage() {
         <div className="grid gap-8 sm:grid-cols-2 items-center">
           {/* Single Image - Both RTL & LTR: left (order-1) */}
           <div
-            className="relative h-[520px] w-full overflow-hidden rounded-[1.5rem] bg-[#171B19] lg:h-[640px] order-1"
+            className="relative w-full overflow-hidden rounded-[1.5rem] bg-[#171B19] order-1"
           >
             <img
               src="/images/mission-vision-placeholder.webp"
               alt={`${mv.vision.heading} & ${mv.mission.heading}`}
-              className="h-full w-full object-cover object-center"
+              className="block w-full h-auto"
             />
             <div
               aria-hidden="true"
