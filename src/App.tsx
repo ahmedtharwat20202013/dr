@@ -5,7 +5,7 @@ import { BeforeAfter } from './components/BeforeAfter';
 import { BookingSection } from './components/BookingSection';
 import { ChildrenGallery } from './components/ChildrenGallery';
 import { ChildrenPage } from './components/ChildrenPage';
-import AboutPage from './components/AboutPage';
+import { AboutPage } from './components/AboutPage';
 import { Faq } from './components/Faq';
 import { FloatingCta } from './components/FloatingCta';
 import { Footer } from './components/Footer';
