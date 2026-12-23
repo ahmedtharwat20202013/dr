@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
+@source "../../index.html";
+@source "../**/*.{js,ts,jsx,tsx}";
+
 @custom-variant dark (&:where(.dark, .dark *));
+
+@utility h-750 { height: 750px; }
+@utility h-1000 { height: 1000px; }
+@utility h-1150 { height: 1150px; }
+@utility object-center-68 { object-position: center 68%; }
 
 /* ==========================================================================
    Dr. Mohamed Tharwat Dental Care — Dark-Only Luxury Design System
