@@ -149,7 +149,7 @@ export function Footer() {
             </div>
 
             <img
-              src="/images/Signature-4.png"
+              src="/images/Signature.png"
               alt={lang === 'ar' ? 'توقيع الدكتور' : 'Doctor signature'}
              className="h-50 w-auto max-w-[300px] -mt-8 -mb-12 md:mt-0 md:mb-0 md:h-45 md:max-w-[450px] object-contain opacity-100 pt-2 translate-x-4 md:-translate-x-15 md:translate-y-12"
               loading="lazy"
