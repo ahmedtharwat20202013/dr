@@ -54,7 +54,7 @@ export function AboutPage() {
   return (
     <div className="bg-[#111313] text-[#F2F0E8]">
       {/* Hero Section */}
-      <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-2 pb-8 sm:pt-3 sm:pb-10 lg:pt-4 lg:pb-12">
+      <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-0 pb-8 sm:pt-3 sm:pb-10 lg:pt-4 lg:pb-12">
         <div className="relative w-full overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] lg:rounded-[2rem] aspect-video md:h-[clamp(450px,65vh,850px)]">
           <img
             src={CLINIC_IMAGES.banners[0]}
